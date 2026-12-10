@@ -27,6 +27,7 @@
 | **R / F** | Raise / lower altitude in Free mode |
 | **Ctrl+Shift+V** | Show / hide navigation overlays |
 | **Esc** | Exit first-person view |
+| **Pause / Resume** | Use the game's native bindings (Space by default); walking and mouse look remain available while paused. |
 
 ## Installation
 

@@ -3,7 +3,7 @@
 GitHub repository: https://github.com/brianperezjct33/RealWalking-CS2
 
 1. Upload the **complete source tree**, including `FPCSource/`, `UPSTREAM/`, `LICENSE`, scripts and localization.
-2. Confirm the source commit corresponds to the Windows-built and game-tested DLL; record the DLL SHA-256 in the GitHub Release.
+2. Confirm the source commit corresponds to the Windows-built and game-tested DLL.
 3. Use the **existing** Paradox Mods listing **165310** and its new-version publishing profile. Do not create a second listing.
 4. Copy the descriptions from [English](PARADOX_MODS_EN.md) or [Chinese](PARADOX_MODS_ZH.md), attach the cover, and verify that the standalone package does not depend on a separate FPC installation.
 5. Check the listing, then change its visibility from **Unlisted** to **Public** when ready.
@@ -16,7 +16,7 @@ GitHub repository: https://github.com/brianperezjct33/RealWalking-CS2
 2. 启动游戏验证这次编译的版本：公园道路行走、高度与边界、第一人称暂停/恢复、镜头流畅性及公交上下车。避免同时启用本地副本和订阅副本。具体回归步骤见 [0.10.14 发布记录](RELEASE_0.10.14.md)。维护者已确认 1.7.0f1 公园道路可正常行走，其余验收项仍需完成。
 3. 关闭游戏，在项目根目录打开 PowerShell，运行 `./PUBLISH_EXISTING_165310.ps1`。这是预检，检查本地包、Harmony 及构建记录的 DLL 哈希，不会上传。
 4. 确认无误后运行 `./PUBLISH_EXISTING_165310.ps1 -Upload`，按提示输入 `UPLOAD 165310`，上传到原条目。若发布器路径缺失，先配置官方工具链的 `CSII_MODPUBLISHERPATH`。
-5. 在 Paradox Mods 核对版本 **0.10.14**、游戏兼容版本 **1.7.***、更新说明和可见性。同步对应源码到 GitHub，并在 Release 中记录实际发布 DLL 的 SHA-256。不要提交本地备份、游戏 DLL 或私有配置。
+5. 在 Paradox Mods 核对版本 **0.10.14**、游戏兼容版本 **1.7.***、更新说明和可见性。同步对应源码到 GitHub，按需创建 Release。不要提交本地备份、游戏 DLL 或私有配置。
 
 本次公园支持的中文更新说明：
 

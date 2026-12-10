@@ -1,4 +1,7 @@
-param([Parameter(Mandatory=$true)][string]$CandidateRoot)
+param(
+    [Parameter(Mandatory=$true)][string]$CandidateRoot,
+    [string]$BaselineRef = '263edf3'
+)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $package=Join-Path $CandidateRoot 'LocalMods\CS2RealWalkingG1Bridge'
@@ -11,15 +14,16 @@ foreach($folder in @('src','FPCSource')) {
     foreach($file in Get-ChildItem -LiteralPath (Join-Path $projectRoot $folder) -Recurse -Filter '*.cs' -File) {
         $relative=$file.FullName.Substring($projectRoot.Length+1).Replace('\','/')
         if($relative -in $changed) { continue }
-        $original=@(git -C $projectRoot show "HEAD:$relative")
-        if($LASTEXITCODE -ne 0) { throw "No formal baseline for $relative" }
+        $baselineSpec = "${BaselineRef}:$relative"
+        $original=@(git -C $projectRoot show $baselineSpec)
+        if($LASTEXITCODE -ne 0) { throw "Cannot read baseline: $baselineSpec" }
         $expected=[string]::Join("`n",$original).TrimEnd()
         $actual=[IO.File]::ReadAllText($file.FullName).Replace("`r`n","`n").TrimEnd()
         if($expected -cne $actual) { throw "Protected gameplay source changed: $relative" }
         $checked++
     }
 }
-Write-Output "PASS: $checked protected C# files match the formal Git baseline"
+Write-Output "PASS: $checked protected C# files match baseline $BaselineRef"
 foreach($file in Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src'),(Join-Path $projectRoot 'FPCSource') -Recurse -Filter '*.cs' -File) {
     if([IO.File]::ReadAllText($file.FullName) -match 'RW_PERF_DIAGNOSTICS|RWPerformanceDiagnostics') { throw 'Local performance instrumentation remains in active runtime source' }
 }

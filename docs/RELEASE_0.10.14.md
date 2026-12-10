@@ -32,13 +32,27 @@ Previous local performance instrumentation was archived in the pre-change backup
 & ./tests/ReleaseFixes/VerifyRelease.ps1 -CandidateRoot '<isolated candidate directory>'
 ```
 
+Protected source checks default to the fixed v0.10.13 baseline `263edf3`; use `-BaselineRef '<commit or tag>'` to select another baseline explicitly.
+
 The executable tests link the actual CameraInput and adapter sources against engine substitutes. They cover owner reuse, fallback hits and reacquisition, live state reads, destroyed objects, World replacement/disposal, mode changes and reentry, native shortcut exemptions, custom binding preservation, movement/look cancellation, R/F bindings and barrier disposal/reentry. They do not emulate Unity, actual UI focus routing or real key repeat.
 
 The assembly checks verify version/identity, localization, owner/fallback code, native shortcut exemptions, Harmony/native post-processing outputs and exclusion of performance instrumentation. Protected source checks require the other 59 C# files to match the formal baseline. The three repository structure/localization/documentation checks also run. Source and automated tests are not in-game verification.
 
 The repository's structure check had stale 0.10.12-rc27/AccessLevel assertions. They are updated for the current metadata schema, which already removed AccessLevel in the 0.10.13 formal version. Visibility is controlled on the existing Paradox listing.
 
-## Final in-game acceptance (not yet performed)
+## In-game acceptance record
+
+Only the Park Adventures walking result has been confirmed by the maintainer in this conversation. Other items remain unconfirmed; the checklist below is retained for reference.
+
+| Test | Game version | Result | Confirmation date |
+| --- | --- | --- | --- |
+| Camera stability | Not recorded | Not confirmed | — |
+| Pause / Resume, default and custom bindings | Not recorded | Not confirmed | — |
+| Park Adventures new park roads | 1.7.0f1 | Maintainer confirmed normal first-person walking; individual road types were not recorded | 2026-12-08 |
+
+The date records the maintainer's confirmation, not an independently recorded test date.
+
+### Remaining acceptance checklist
 
 1. Exit the game, preserve the currently installed complete mod folder outside Mods, then replace it with the candidate's complete CS2RealWalkingG1Bridge folder. Avoid loading a subscribed copy at the same time.
 2. Load the usual city. Enter with Alt+F at the nearest valid walking surface. Stand still and turn for 30–60 seconds; compare with 0.10.13 and confirm the roughly 0.24-second stutter is absent. No F8/F9/F10 diagnostics exist in this build.
@@ -53,6 +67,6 @@ No navigation frequency, geometry algorithm, Buffer access permissions, interpol
 
 The official Mod.props/Mod.targets Release build and post-processor are used. OutputPath and LocalModsPath are redirected to a new workspace-only candidate directory, because the ordinary Build.cmd auto-deploys to the installed mod. No publish target is invoked. The installed package, original bin/Release artifacts and existing backups remain unchanged.
 
-The candidate ZIP contains the complete mod folder, required license notices, publishing Properties (metadata/thumbnail/changelog), install instructions and hashes. It excludes source backups, tests, diagnostic tools, logs and temporary files. After in-game acceptance, use the existing listing 165310 and the official publisher workflow; this task performs no upload.
+The candidate ZIP contains the complete mod folder, required license notices, publishing Properties (metadata/thumbnail/changelog) and install instructions. It excludes source backups, tests, diagnostic tools, logs and temporary files. After in-game acceptance, use the existing listing 165310 and the official publisher workflow; this task performs no upload.
 
 Pre-change source, metadata, first/second-round diagnostic work and the actually installed folder are preserved in `backups/BeforeRelease_0.10.14_20261115_005834/`. `InstalledLocalMod/` restores the exact pre-task installation; `StableRelease/net48/` restores the formal stable binaries. Exit the game before restoring an entire folder. The older stable baseline `backups/PerfBaseline_20261114_232159/` is also retained.
