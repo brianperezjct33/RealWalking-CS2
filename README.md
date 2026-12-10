@@ -31,7 +31,7 @@
 
 ## Installation
 
-Subscribe to **Real Walking — Standalone** on Paradox Mods and enable it in your playset. **Do not enable a separate First Person Camera Continued mod or another camera edition alongside it:** the camera is already included.
+Subscribe to **Real Walking** on Paradox Mods and enable it in your playset. **Do not enable a separate First Person Camera Continued mod or another camera edition alongside it:** the camera is already included.
 
 Tested with *Cities: Skylines II* **1.7.0f1** on Windows, including first-person walking on the new park roads introduced with the **Park Adventures** update. Some custom roads, buildings and stations lack suitable navigation geometry, so certain paths and exits may be unavailable. The mod uses camera control and game navigation data rather than changing saved city entities; save corruption risk is expected to be low. Back up valuable saves as you would with any code mod.
 
