@@ -19,12 +19,13 @@ Ctrl+Shift+J: Navigation walking / free flight
 R / F: Raise / lower flight altitude
 Ctrl+Shift+V: Toggle navigation debug overlays
 Esc: Exit first person
+Pause / resume simulation: Use the game's binding (Space by default); walking remains available while paused
 
 STANDALONE CAMERA INCLUDED
 First Person Camera Continued is built into this edition. Do not enable a separate FPC Continued or another conflicting first-person camera mod in the same playset. Restart the game after changing camera mods.
 
 COMPATIBILITY
-Tested with Cities: Skylines II 1.6.x on Windows. Some custom stations, unusual paths and waterfront assets lack suitable navigation geometry, so not every surface or vehicle exit is supported. The mod does not intentionally modify saved city entities or traffic AI; back up important saves as with any code mod.
+Tested with Cities: Skylines II 1.7.0f1 on Windows, including first-person walking on the new park roads introduced with the Park Adventures update. Some custom stations, unusual paths and waterfront assets lack suitable navigation geometry, so not every surface or vehicle exit is supported. The mod does not intentionally modify saved city entities or traffic AI; back up important saves as with any code mod.
 
 SOURCE AND CREDITS
 Full source (GPLv2), development history and issue reporting:
@@ -33,7 +34,7 @@ https://github.com/brianperezjct33/RealWalking-CS2
 Embedded camera adapted from First Person Camera Continued by Cgameworld and earlier contributors. This is a community project, not an official Colossal Order / Paradox Interactive mod. Developed with substantial AI coding assistance and maintainer-directed in-game testing.
   </LongDescription>
   <Thumbnail Value="Properties/Thumbnail.png" />
-  <ModVersion Value="0.10.13" />
-  <GameVersion Value="1.6.*" />
-  <ChangeLog Value="Improved Alt+F entry: find a safe pedestrian surface before switching to first person. Fixed automatic navigation entry and walking while the simulation is paused. Prevented Alt+F from unintentionally switching to free flight." />
+  <ModVersion Value="0.10.14" />
+  <GameVersion Value="1.7.*" />
+  <ChangeLog Value="Supports first-person walking on the new park roads introduced with the Park Adventures update, tested in Cities: Skylines II 1.7.0f1. Fixed periodic first-person camera stutter by reusing the camera controller reference instead of repeatedly searching the scene. Restored the native pause/resume shortcut in first person, including custom bindings, while preserving walking and mouse look when the simulation is paused." />
 </Publish>

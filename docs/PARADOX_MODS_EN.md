@@ -32,7 +32,7 @@ Real Walking brings pedestrian-aware first-person exploration to **Cities: Skyli
 ### Important compatibility information
 **This is the Standalone edition.** It includes an adapted **First Person Camera Continued** engine. **Do not enable a separate FPC Continued mod, older FPC fork, or another Real Walking camera edition in the same playset.** Disable conflicting camera mods and restart the game before testing.
 
-Tested with **Cities: Skylines II 1.6.x**. Navigation is based on the walkable geometry the game exposes; some custom stations or unusual waterfronts may not provide a safe entry or exit. This mod does not intentionally change the underlying traffic AI, pedestrian simulation or saved city entities. Save corruption risk is expected to be low; back up important cities.
+Tested with **Cities: Skylines II 1.7.0f1**, including first-person walking on the new park roads introduced with the **Park Adventures** update. Navigation is based on the walkable geometry the game exposes; some custom stations or unusual waterfronts may not provide a safe entry or exit. This mod does not intentionally change the underlying traffic AI, pedestrian simulation or saved city entities. Save corruption risk is expected to be low; back up important cities.
 
 ### Source, license and credits
 Real Walking — Standalone is a community project, not an official Colossal Order or Paradox Interactive mod. The embedded camera is adapted from **First Person Camera Continued** by Cgameworld and previous contributors (including Cities2Modding/FirstPersonCamera and optimus-code / H3llb0und). The combined project is distributed under **GPL-2.0-only**, with upstream and original MIT notices preserved.

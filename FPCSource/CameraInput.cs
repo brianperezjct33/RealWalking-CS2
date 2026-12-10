@@ -113,7 +113,9 @@ namespace FirstPersonCameraContinued
             var shortcuts = InputManager.instance?.FindActionMap("Shortcuts");
             if (shortcuts != null)
             {
-                var allow = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "Speed 1", "Speed 2", "Speed 3" };
+                // Leave both native actions available: the UI selects pause/resume
+                // from simulation state and retains binding, focus and interaction rules.
+                var allow = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "Speed 1", "Speed 2", "Speed 3", "Pause Simulation", "Resume Simulation" };
                 var blocked = shortcuts.actions.Where(kv => !allow.Contains(kv.Key)).Select(kv => kv.Value).ToList();
                 _barrier = new InputBarrier("RealWalking: temporarily block vanilla shortcuts", blocked,
                     InputManager.DeviceType.Keyboard | InputManager.DeviceType.Gamepad, blocked: true);

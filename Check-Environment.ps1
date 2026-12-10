@@ -97,7 +97,7 @@ foreach ($f in @('src\Bootstrap\Mod.cs','src\Navigation\RWOverlay.cs','src\Navig
   Check (Test-Path -LiteralPath (Join-Path $PSScriptRoot $f) -PathType Leaf) ('Project file: '+$f)
 }
 [xml]$pub=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Properties\PublishConfiguration.xml') -Raw
-Check ($pub.Publish.ModVersion.Value -eq '0.10.13') 'Mod version 0.10.12-rc27'
+Check ($pub.Publish.ModVersion.Value -eq '0.10.14') 'Mod version 0.10.14'
 Check ($pub.Publish.ModId.Value -eq '165310') 'Existing Unlisted Paradox ID = 165310'
 Check ($null -eq $pub.Publish.Dependency) 'No external FPC dependency in metadata'
 # Remember this machine's installation folder for future builds. Never commit this file.

@@ -80,7 +80,10 @@ def field(name: str):
     item = meta.find(name)
     return item.attrib.get('Value') if item is not None else None
 require(field('ModId') == '165310', 'unexpected Paradox mod ID')
-require(field('ModVersion') == '0.10.13', 'release version mismatch')
+# Current publisher manages visibility on the existing listing, not in this schema.
+require(meta.find('AccessLevel') is None, 'obsolete publisher visibility field returned')
+require(field('ModVersion') == '0.10.14', 'candidate version mismatch')
+require(project.find('.//Version').text == '0.10.14.0', 'assembly version mismatch')
 require(meta.find('Dependency') is None, 'external camera dependency added')
 
 entry = combined('Entry')

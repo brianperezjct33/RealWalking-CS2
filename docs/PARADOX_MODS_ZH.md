@@ -32,7 +32,7 @@ Real Walking 为《城市：天际线 II》增加能够识别行人路径的第�
 ### 安装与兼容性
 **这是 Standalone 独立版，已内置经修改的 First Person Camera Continued 摄像机。** 不需要另外订阅 FPC；请勿与独立的 FPC Continued、旧版 FPC 分支或其他 Real Walking 摄像机版本同时启用。请先关闭冲突的摄像机模组，再重新启动游戏。
 
-已在 **Cities: Skylines II 1.6.x** 测试。个别自定义车站、码头或复杂区域如果缺少有效导航几何，可能无法找到安全上下车落点。本模组不会主动改变原生交通 AI、市民模拟逻辑或城市存档实体。预计存档风险较低；建议备份重要存档。
+已在 **Cities: Skylines II 1.7.0f1** 测试，支持 **Park Adventures** 更新新增公园道路的第一人称行走。个别自定义车站、码头或复杂区域如果缺少有效导航几何，可能无法找到安全上下车落点。本模组不会主动改变原生交通 AI、市民模拟逻辑或城市存档实体。预计存档风险较低；建议备份重要存档。
 
 ### 源码、授权与致谢
 Real Walking 是玩家社区模组，并非 Colossal Order 或 Paradox Interactive 官方作品。内置相机源于 Cgameworld 的 **First Person Camera Continued** 及其上游贡献者（包括 Cities2Modding/FirstPersonCamera、optimus-code / H3llb0und）。合并发行项目使用 **GPL-2.0-only** 授权，保留上游作者署名与原 MIT 授权说明。

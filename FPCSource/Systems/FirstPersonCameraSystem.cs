@@ -15,6 +15,7 @@ namespace FirstPersonCameraContinued.Systems
     {
         public EntryInfo EntryInfo { get; set; }
         private FirstPersonCameraController Controller { get; set; }
+        internal FirstPersonCameraController ExistingController => Controller;
         private bool _loggedMissingController;
 
         protected override void OnCreate()
