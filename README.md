@@ -1,4 +1,4 @@
-# Real Walking — Standalone
+# Real Walking
 
 **Explore the city you built — on foot.** Real Walking adds path-aware first-person walking, stairs and station exploration, public transport rides, and free flight to *Cities: Skylines II*.
 
